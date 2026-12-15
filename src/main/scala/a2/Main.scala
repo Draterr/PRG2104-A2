@@ -1,13 +1,13 @@
 package a2
 
-/** Entry point: `sbt "run <file>"`; with no argument reads data/dataset.csv.
-  * Print ONLY the five sections to standard output (see brief, Section 1.4). */
-@main def analyse(args: String*): Unit =
-  val path = args.headOption.getOrElse("data/dataset.csv")
-  Console.err.println(s"Reading $path")
-  // TODO: load with io, report data quality, run the Analysis instances from analysis, format with report
-  println("== DATA QUALITY ==")
-  println("== Q1 ==")
-  println("== Q2 ==")
-  println("== Q3 ==")
-  println("== Q4 ==")
+/** Program entry point. Only wires the layers together; holds no logic. */
+object Main:
+
+  /** File read when no path is given on the command line. */
+  private val DefaultPath = "data/dataset.csv"
+
+  /** Reads the CSV path from `args(0)`, or [[DefaultPath]] when absent. */
+  def main(args: Array[String]): Unit =
+    val path = args.headOption.getOrElse(DefaultPath)
+    // Standard output is reserved for the five report sections.
+    Console.err.println(s"TODO: load and analyse $path")
