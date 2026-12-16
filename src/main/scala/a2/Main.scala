@@ -15,4 +15,3 @@ object Main:
     val data = Using(Source.fromFile(path)){source => source.mkString}.map(CsvSplitter.split)
     // Standard output is reserved for the five report sections.
     val rows = data.getOrElse(Vector.empty)
-    Console.err.println(s"TODO: load and analyse $path")
