@@ -2,7 +2,7 @@ package a2.io
 
 import scala.annotation.tailrec
 
-// ai-assisted: #N (B)  <- replace N with your Template 2 entry number
+// ai-assisted: #1 (B)
 
 /** Splits CSV text (RFC 4180) into records and fields.
  *
@@ -31,17 +31,18 @@ object CsvSplitter:
     val body = if text.headOption.contains(ByteOrderMark) then text.drop(1) else text
 
     @tailrec
-    def loop(i: Int, start: Int, inQuotes: Boolean, acc: Vector[String]): Vector[String] =
-      if i >= body.length then
+    def loop(index: Int, start: Int, inQuotes: Boolean, acc: Vector[String]): Vector[String] =
+      if index >= body.length then
         if start < body.length then acc :+ body.substring(start) else acc
       else
-        val c = body.charAt(i)
-        if c == Quote then loop(i + 1, start, !inQuotes, acc)
-        else if !inQuotes && (c == '\n' || c == '\r') then
-          val crlf = c == '\r' && i + 1 < body.length && body.charAt(i + 1) == '\n'
-          val next = if crlf then i + 2 else i + 1
-          loop(next, next, inQuotes = false, acc :+ body.substring(start, i))
-        else loop(i + 1, start, inQuotes, acc)
+        val character = body.charAt(index)
+        if character == Quote then loop(index + 1, start, !inQuotes, acc)
+        else if !inQuotes && (character == '\n' || character == '\r') then
+          val crlf = character == '\r' && index + 1 < body.length && body.charAt(index + 1) == '\n'
+          val next = if crlf then index + 2 else index + 1
+          loop(next, next, inQuotes = false, acc :+ body.substring(start, index))
+        else
+          loop(index + 1, start, inQuotes, acc)
 
     loop(0, 0, inQuotes = false, Vector.empty)
 
@@ -55,15 +56,20 @@ object CsvSplitter:
    */
   def splitFields(record: String): Vector[String] =
     @tailrec
-    def loop(i: Int, inQuotes: Boolean, field: String, acc: Vector[String]): Vector[String] =
-      if i >= record.length then acc :+ field
+    def loop(index: Int, inQuotes: Boolean, field: String, acc: Vector[String]): Vector[String] =
+      if index >= record.length then
+        acc :+ field
       else
-        val c = record.charAt(i)
-        val doubledQuote = i + 1 < record.length && record.charAt(i + 1) == Quote
-        if inQuotes && c == Quote && doubledQuote then loop(i + 2, true, field + Quote, acc)
-        else if c == Quote then loop(i + 1, !inQuotes, field, acc)
-        else if !inQuotes && c == Comma then loop(i + 1, false, "", acc :+ field)
-        else loop(i + 1, inQuotes, field + c, acc)
+        val character = record.charAt(index)
+        val doubledQuote = index + 1 < record.length && record.charAt(index + 1) == Quote
+        if inQuotes && character == Quote && doubledQuote then
+          loop(index + 2, true, field + Quote, acc)
+          else if character == Quote then
+            loop(index + 1, !inQuotes, field, acc)
+          else if !inQuotes && character == Comma then
+            loop(index + 1, false, "", acc :+ field)
+          else
+            loop(index + 1, inQuotes, field + character, acc)
 
     loop(0, inQuotes = false, "", Vector.empty)
 

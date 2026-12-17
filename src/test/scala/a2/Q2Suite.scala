@@ -1,0 +1,12 @@
+package a2
+
+import a2.analysis.Q2Groupagg
+class Q2Suite extends munit.FunSuite:
+  test("Q2 Group Aggregate on clean_small"):
+    //hand calculation:
+    //Kerala = (200+500+400+300+100)/5 = 300
+    //Punjab = (1200,900,600,1000,0)/5 = 740
+    //Assam = (300,80,700,50,200)/5 = 266
+    //Bihar = (250,150,30,150,120)/5 = 140
+    val result = Q2Groupagg.run(Fixtures.cleanSmall)
+    assert(result == Seq(("Assam",266.0),("Bihar",140.0),("Kerala",300.0),("Punjab",740.0)))

@@ -2,9 +2,8 @@ package a2
 
 import a2.model.CropRecord
 
-// ai-assisted: #N (T)  <- replace N with your Template 2 entry number
+// ai-assisted: #2 (T)
 // Same rows as src/test/resources/fixtures/clean_small.csv (seasons trimmed).
-// Test data only: compute every expected value yourself.
 object Fixtures:
   val cleanSmall: Seq[CropRecord] = Seq(
     CropRecord("Kerala", "KOLLAM", "Rice", 2010, "Kharif", 100, 200, 2),
