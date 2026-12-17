@@ -1,6 +1,6 @@
 package a2
 
-import a2.analysis.Q1
+import a2.analysis.Q1TopN
 
 class Q1Suite extends munit.FunSuite:
 
@@ -17,7 +17,7 @@ class Q1Suite extends munit.FunSuite:
     // Maize = (250 + 150 + 0) = 400
     // Gram,Whole = (30) = 30
 
-    val result = Q1.run(Fixtures.cleanSmall)
+    val result = Q1TopN.run(Fixtures.cleanSmall)
 
     assert(result == Seq(
       (1, "Rice", 1800),
@@ -42,7 +42,7 @@ class Q1Suite extends munit.FunSuite:
     // Maize = (250 + 150 + 0) = 400.004
     // Gram,Whole = (30) = 30
 
-    val result = Q1.run(Fixtures.cleanSmallDecimal)
+    val result = Q1TopN.run(Fixtures.cleanSmallDecimal)
 
     assert(result == Seq(
       (1, "Rice", 1800),

@@ -2,7 +2,7 @@ package a2.analysis
 
 import a2.model.CropRecord
 
-object Q1 extends Analysis[Seq[(Int, String,Double)]]:
+object Q1TopN extends Analysis[Seq[(Int, String,Double)]]:
   val name = "TopN"
   val N = 7
   def run(records: Seq[CropRecord]): Seq[(Int,String, Double)] = {
