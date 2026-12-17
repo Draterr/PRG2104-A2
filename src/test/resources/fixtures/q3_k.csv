@@ -1,0 +1,9 @@
+State,District ,Crop,Crop_Year,Season,Area ,Production,Yield
+Kerala,KOLLAM,Rice,2010,Kharif     ,350,1000,2.86
+Kerala,KOLLAM,Rice,2011,Kharif     ,250,800,3.2
+Punjab,LUDHIANA,Wheat,2010,Rabi       ,250,800,3.2
+Assam,JORHAT,Sugarcane,2010,Whole Year ,10,650,65
+Assam,JORHAT,Sugarcane,2011,Whole Year ,30,750,25
+Bihar,PATNA,Maize,2010,Kharif     ,30,600,20
+Punjab,AMRITSAR,Potato,2012,Rabi       ,200,500,2.5
+Bihar,GAYA,Onion,2012,Rabi       ,10,400,40
