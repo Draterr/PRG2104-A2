@@ -5,6 +5,10 @@ import a2.model.{CropRecord, DataQualityReport}
 
 import java.util.Locale
 
+/** Singleton Object that handles the outputting part of the program
+ * each question and the data quality has its own formatting function
+ * then printOut, combines all the formatted Seq[string] and return it to main for printing
+ * */
 object Report {
   def fmt2(x: Double): String = "%.2f".formatLocal(Locale.ROOT,x)
   def q1Lines(rows: Seq[(Int,String,Double)]): Seq[String] = rows.map{case (rank,crop,production) => s"$rank|$crop|${fmt2(production)}"}

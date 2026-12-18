@@ -2,6 +2,9 @@ package a2.analysis
 
 import a2.model.CropRecord
 
+/** The singleton object for the Q2 Analysis questions
+ *  subtype of the Analysis trait with its own type of [Seq[(String,Double)]]
+ *  */
 object Q2Groupagg extends Analysis[Seq[(String,Double)]]:
   val name = "Group Aggregate"
   def run(records: Seq[CropRecord]): Seq[(String,Double)] = {

@@ -3,17 +3,22 @@ package a2.analysis
 import a2.model.CropRecord
 import math.ceil
 
+/** The singleton object for the Q3 Analysis questions
+ *  subtype of the Analysis trait with its own type of [Seq[(String,Double,Double)]]
+ *  */
 object Q3TwoCond extends Analysis[Seq[(String,Double,Double)]]:
   val name = "Two Conditions"
   val P = 35.0
   def run(records: Seq[CropRecord]): Seq[(String,Double,Double)] = {
     //Group by District (district, Seq[croprecord for that district])
-     val district_gropup = records.groupBy(_.district)
+     val districtGroup = records.groupBy(_.district)
     //Convert the data to (district,a1 mean of attr1,a2 mean of attr2) and round by 2dp
-     val district_mapped = district_gropup.toSeq.map{case (district, croprecord) => (district,AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.production)),AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.area)))}
+     val districtMapped = districtGroup.toSeq.map{case (district, croprecord) => (district,AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.production)),AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.area)))}
     // we take the top 35% since P = 35
-     AnalysisHelper.topN(district_mapped,ceil((P/100.0)*district_gropup.size).toInt){case (district,a1,_)=>(-a1,district)}
+     val K = ceil((P/100.0)*districtGroup.size).toInt
+     val threshold = AnalysisHelper.mean(districtMapped)(_._3)
+     AnalysisHelper.topN(districtMapped,K){case (district,a1,_)=>(-a1,district)}
      //Then we filter out those whose a2 < threshold(mean of a2)
-     .filter{case (_,_,a2) => a2 < AnalysisHelper.mean(district_mapped)(_._3)}
+     .filter{case (_,_,a2) => a2 < threshold}
   }
 

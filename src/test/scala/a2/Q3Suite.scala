@@ -5,7 +5,7 @@ import a2.io.{CsvLoader,Io}
 
 class Q3Suite extends munit.FunSuite {
   test("Q3 Two Conditions on clean_small"):
-    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
+    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv").get).rows
     // Hand calculation:
     //
     // AMRITSAR:
@@ -36,7 +36,7 @@ class Q3Suite extends munit.FunSuite {
     ))
 
   test("Q3 Two Conditions on q3_k different K value"):
-    val differentK = CsvLoader.load(Io.readFile("src/test/resources/fixtures/q3_k.csv")).rows
+    val differentK = CsvLoader.load(Io.readFile("src/test/resources/fixtures/q3_k.csv").get).rows
     // Hand calculation:
     //
     // KOLLAM:

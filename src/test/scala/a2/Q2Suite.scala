@@ -5,7 +5,7 @@ import a2.io.{CsvLoader,Io}
 
 class Q2Suite extends munit.FunSuite:
   test("Q2 Group Aggregate on clean_small"):
-    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
+    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv").get).rows
     //Hand Calculation:
     //Kerala:
     //(200 + 500 + 400 + 300 + 100) / 5 = 300

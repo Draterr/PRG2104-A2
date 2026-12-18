@@ -58,6 +58,7 @@ object CsvLoader:
                                    rows: Vector[CropRecord],
                                    errors: Vector[ParseError]
                                  )
+  /** loads the raw text data from the csv and returns a LoadResult type with the accepted rows, errors and number of reads */
   def load(text: String): LoadResult = {
     //Extracts each row and drops any that contains only whitespaces
     CsvSplitter.splitRecords(text).filterNot(_.isBlank) match

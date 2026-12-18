@@ -5,7 +5,7 @@ import a2.io.{CsvLoader,Io}
 
 class Q1Suite extends munit.FunSuite:
   test("Q1 Top7 on clean_small"):
-    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
+    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv").get).rows
     // Hand calculation:
     // Rice = (200 + 400 + 900 + 300) = 1800
     // Coconut = (500) = 500
@@ -31,7 +31,7 @@ class Q1Suite extends munit.FunSuite:
     ))
 
   test("Q1 Top7 on clean_small_decimal"):
-    val cleanSmallDecimal = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small_decimal.csv")).rows
+    val cleanSmallDecimal = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small_decimal.csv").get).rows
     // Hand calculation:
     // Rice = (200 + 400 + 900 + 300) = 1800
     // Coconut = (500) = 500
