@@ -4,8 +4,8 @@ import a2.analysis.Q4Buckets
 import a2.io.{CsvLoader, Io}
 
 class Q4Suite extends munit.FunSuite {
-  private val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
   test("Q4 Buckets on clean_small"):
+    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
     // Production values:
     // 0, 30, 50, 80, 100, 120, 150, 200, 200, 250,
     // 300, 300, 400, 500, 600, 700, 900, 1000, 1200
@@ -28,8 +28,8 @@ class Q4Suite extends munit.FunSuite {
       (3, 720.0, 960.0, 1),
       (4, 960.0, 1200.0, 2)
     ))
-  private val bucketsEqual = CsvLoader.load(Io.readFile("src/test/resources/fixtures/buckets_equal.csv")).rows
   test("Q4 Buckets on buckets_equal"):
+    val bucketsEqual = CsvLoader.load(Io.readFile("src/test/resources/fixtures/buckets_equal.csv")).rows
     // Hand calculation:
     // Production values = (100, 100, 100, 100)
     //

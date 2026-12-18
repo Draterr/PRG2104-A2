@@ -11,7 +11,7 @@ object Report {
   def q2Lines(rows: Seq[(String,Double)]): Seq[String] = rows.map{case (state,production) => s"$state|${fmt2(production)}"}
   def q3Lines(rows: Seq[(String,Double,Double)]): Seq[String] = rows.map{case (district,a1,a2) => s"$district|${fmt2(a1)}|${fmt2(a2)}"}
   def q4Lines(rows: Seq[(Int,Double,Double,Int)]): Seq[String] = rows.map{case (i,lower,upper,count) => s"$i|${fmt2(lower)}|${fmt2(upper)}|$count"}
-  def dataqualityLines(header: String, dataquality: DataQualityReport): Seq[String] = Seq(header,s"read|${dataquality.read}",s"accepted|${dataquality.accepted}",s"rejected|${dataquality.rejected}")
+  def dataqualityLines(header: String, dataquality: DataQualityReport): Seq[String] = Seq(header,s"read|${dataquality.read}",s"accepted|${dataquality.accepted}",s"rejected|${dataquality.rejected}",s"wrongColumnCount|${dataquality.wrongColumnCount}",s"emptyColumn|${dataquality.emptyColumn}",s"badNumber|${dataquality.badNumber}",s"duplicateRecord|${dataquality.duplicateRecord}")
   def printOut(records: Seq[CropRecord],report: DataQualityReport): Seq[String]=
     val sections = Seq(Section("== Q1 ==",Q1TopN,Report.q1Lines),Section("== Q2 ==",Q2Groupagg,Report.q2Lines),Section("== Q3 ==",Q3TwoCond,Report.q3Lines),Section("== Q4 ==",Q4Buckets,Report.q4Lines))
     dataqualityLines("== DATA QUALITY ==",report) ++ sections.flatMap(_.render(records))
