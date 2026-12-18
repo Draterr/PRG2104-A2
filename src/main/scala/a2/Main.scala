@@ -16,6 +16,5 @@ object Main:
     val rawText = Io.readFile(path)
     val loadResult = CsvLoader.load(rawText)
     val report = DataQualityReportBuilder.fromLoadResult(loadResult)
-    
     val records = loadResult.rows
     Report.printOut(records, report).foreach(println)

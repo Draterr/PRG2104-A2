@@ -40,7 +40,7 @@ object CsvLoader:
     //Also converting Area and Production to doubles
     def text(column: String): String = fields(positions(column)).trim
     def number(column: String): Double = text(column).trim.toDouble
-    CropRecord(text("State"), text("District"), text("Crop"), number("Area"), number("Production"))
+    CropRecord(text("State"), text("District"), text("Crop"), text("Crop_Year"), number("Area"), number("Production"))
 
   private def parseRawData(record: String, expected: Int, positions: Map[String, Int]): Either[ParseError, CropRecord] =
     val fields = CsvSplitter.splitFields(record)
