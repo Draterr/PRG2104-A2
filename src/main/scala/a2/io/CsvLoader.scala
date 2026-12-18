@@ -29,7 +29,6 @@ object CsvLoader:
       .map(EmptyColumn(_))
   }
 
-
   private def checkNumbers(fields: Vector[String], positions: Map[String, Int]): Option[ParseError] =
     //Only Numeric columns are checked for finite and is empty, if not valid number return the BadNumber, else None
     NumericColumns
