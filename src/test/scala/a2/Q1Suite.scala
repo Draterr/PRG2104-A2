@@ -1,9 +1,10 @@
 package a2
 
 import a2.analysis.Q1TopN
+import a2.io.{CsvLoader,Io}
 
 class Q1Suite extends munit.FunSuite:
-
+  private val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
   test("Q1 Top7 on clean_small"):
     // Hand calculation:
     // Rice = (200 + 400 + 900 + 300) = 1800
@@ -17,7 +18,7 @@ class Q1Suite extends munit.FunSuite:
     // Maize = (250 + 150 + 0) = 400
     // Gram,Whole = (30) = 30
 
-    val result = Q1TopN.run(Fixtures.cleanSmall)
+    val result = Q1TopN.run(cleanSmall)
 
     assert(result == Seq(
       (1, "Rice", 1800),
@@ -29,6 +30,7 @@ class Q1Suite extends munit.FunSuite:
       (7, "Maize", 400)
     ))
 
+  private val cleanSmallDecimal = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small_decimal.csv")).rows
   test("Q1 Top7 on clean_small_decimal"):
     // Hand calculation:
     // Rice = (200 + 400 + 900 + 300) = 1800
@@ -42,7 +44,7 @@ class Q1Suite extends munit.FunSuite:
     // Maize = (250 + 150 + 0) = 400.004
     // Gram,Whole = (30) = 30
 
-    val result = Q1TopN.run(Fixtures.cleanSmallDecimal)
+    val result = Q1TopN.run(cleanSmallDecimal)
 
     assert(result == Seq(
       (1, "Rice", 1800),

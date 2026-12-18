@@ -1,8 +1,11 @@
 package a2
 
 import a2.analysis.Q3TwoCond
+import a2.io.{CsvLoader,Io}
 
 class Q3Suite extends munit.FunSuite {
+  private val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv"))
+  println(cleanSmall)
   test("Q3 Group Aggregate on clean_small"):
     // Hand calculation:
     //
@@ -27,7 +30,7 @@ class Q3Suite extends munit.FunSuite {
     // LUDHIANA: 250 < 89.0625 = false
     // JORHAT: 7.5 < 89.0625 = true
 
-    val result = Q3TwoCond.run(Fixtures.cleanSmall)
+    val result = Q3TwoCond.run(cleanSmall.rows)
 
     assert(result == Seq(
       ("JORHAT", 375.0, 7.5)

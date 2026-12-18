@@ -1,7 +1,7 @@
 package a2.report
 
-import a2.analysis.Analysis
-import a2.model.CropRecord
+import a2.analysis.{Analysis, Q1TopN, Q2Groupagg, Q3TwoCond, Q4Buckets}
+import a2.model.{CropRecord, DataQualityReport}
 
 import java.util.Locale
 
@@ -10,7 +10,11 @@ object Report {
   def q1Lines(rows: Seq[(Int,String,Double)]): Seq[String] = rows.map{case (rank,crop,production) => s"$rank|$crop|${fmt2(production)}"}
   def q2Lines(rows: Seq[(String,Double)]): Seq[String] = rows.map{case (state,production) => s"$state|${fmt2(production)}"}
   def q3Lines(rows: Seq[(String,Double,Double)]): Seq[String] = rows.map{case (district,a1,a2) => s"$district|${fmt2(a1)}|${fmt2(a2)}"}
-  def q4Lines(rows: Seq[(Int,Double,Double,Int)]): Seq[String] = rows.map{case (i,lower,upper,count) => s"$i|${fmt2(lower)}|${fmt2(upper)}|${fmt2(count)}"}
+  def q4Lines(rows: Seq[(Int,Double,Double,Int)]): Seq[String] = rows.map{case (i,lower,upper,count) => s"$i|${fmt2(lower)}|${fmt2(upper)}|$count"}
+  def dataqualityLines(header: String, dataquality: DataQualityReport): Seq[String] = Seq(header,s"read|${dataquality.read}",s"accepted|${dataquality.accepted}",s"rejected|${dataquality.rejected}")
+  def printOut(records: Seq[CropRecord],report: DataQualityReport): Seq[String]=
+    val sections = Seq(Section("== Q1 ==",Q1TopN,Report.q1Lines),Section("== Q2 ==",Q2Groupagg,Report.q2Lines),Section("== Q3 ==",Q3TwoCond,Report.q3Lines),Section("== Q4 ==",Q4Buckets,Report.q4Lines))
+    dataqualityLines("== DATA QUALITY ==",report) ++ sections.flatMap(_.render(records))
 }
 
 case class Section[R](header: String, analysis: Analysis[R], format: R => Seq[String]):

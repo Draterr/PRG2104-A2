@@ -1,7 +1,10 @@
 package a2
 
 import a2.analysis.Q2Groupagg
+import a2.io.{CsvLoader,Io}
+
 class Q2Suite extends munit.FunSuite:
+  private val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
   test("Q2 Group Aggregate on clean_small"):
     //Hand Calculation:
     //Kerala:
@@ -15,5 +18,5 @@ class Q2Suite extends munit.FunSuite:
 
     //Bihar:
     // (250 + 150 + 30 + 150 + 120) / 5 = 140
-    val result = Q2Groupagg.run(Fixtures.cleanSmall)
+    val result = Q2Groupagg.run(cleanSmall)
     assert(result == Seq(("Assam",266.0),("Bihar",140.0),("Kerala",300.0),("Punjab",740.0)))
