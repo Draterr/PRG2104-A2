@@ -1,4 +1,4 @@
-// ai-assisted: #N (B)  <- replace N with your Template 2 entry number
+// ai-assisted: #1 (B)
 
 ThisBuild / scalaVersion := "3.3.9"
 

@@ -1,7 +1,7 @@
 {
   "group": 39,
   "dataset": 3,
-  "distinction": "none",
+  "distinction": "D3",
   "numericColumns": ["Production", "Area"],
   "q1": { "entity": "Crop", "metric": "Production", "agg": "sum" },
   "q2": { "group": "State", "value": "Production" },

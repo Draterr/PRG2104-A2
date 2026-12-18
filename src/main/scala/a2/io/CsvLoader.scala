@@ -42,7 +42,7 @@ object CsvLoader:
     def number(column: String): Double = text(column).trim.toDouble
     CropRecord(text("State"), text("District"), text("Crop"), number("Area"), number("Production"))
 
-  private def parseRawData(record: String, expected: Int, positions: Map[String, Int]): Either[ParseError, CropRecord] =
+  private[a2] def parseRawData(record: String, expected: Int, positions: Map[String, Int]): Either[ParseError, CropRecord] =
     val fields = CsvSplitter.splitFields(record)
     //Check column count first to reject rows where insufficient fields are present
     checkColumnCount(fields, expected)
@@ -58,7 +58,6 @@ object CsvLoader:
                                    rows: Vector[CropRecord],
                                    errors: Vector[ParseError]
                                  )
-
   def load(text: String): LoadResult = {
     //Extracts each row and drops any that contains only whitespaces
     CsvSplitter.splitRecords(text).filterNot(_.isBlank) match
