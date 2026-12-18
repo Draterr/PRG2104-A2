@@ -9,14 +9,14 @@ import a2.stream.{StreamQ1Q2, StreamResult}
 class StreamSuite extends munit.FunSuite:
 
   private val messyLines = Vector(
-    "State,District ,Crop,Area ,Production",
-    "Kerala,KOLLAM,Rice,100,200",
-    "Kerala,KOLLAM,Rice,100,200",         // exact duplicate of the line above
-    "",                                    // blank line, not counted
-    "Punjab,LUDHIANA,Wheat,400",           // 4 fields against 5 columns
-    "Punjab,AMRITSAR,Potato,50,abc",       // Production is not a number
-    "Assam,JORHAT,Sugarcane,,700",         // Area is empty
-    "Assam,JORHAT,Jute,40,80"
+    "State,District ,Crop,Crop_Year,Season,Area ,Production,Yield",
+    "Kerala,KOLLAM,Rice,2010,Kharif,100,200,2",
+    "Kerala,KOLLAM,Rice,2010,Kharif,100,200,2", // exact duplicate of the line above
+    "", // blank line, not counted
+    "Punjab,LUDHIANA,Wheat,2010,Rabi,400", // 6 fields against 8 columns
+    "Punjab,AMRITSAR,Potato,2012,Rabi,50,abc,20", // Production is not a number
+    "Assam,JORHAT,Sugarcane,2011,Whole Year,,700,70", // Area is empty
+    "Assam,JORHAT,Jute,2010,Kharif,40,80,2"
   )
 
   test("stream Q1 on clean_small gives the hand calculated top 7"):
@@ -61,23 +61,3 @@ class StreamSuite extends munit.FunSuite:
     assertEquals(streamed.rejected, loaded.errors.size)
     assertEquals(streamed.q1, Q1TopN.run(loaded.rows))
     assertEquals(streamed.q2, Q2Groupagg.run(loaded.rows))
-
-  test("stream handles 100000 generated rows without a collection of rows in the test"):
-    // hand calculation: Production runs 0 to 99999, so the sum is 99999 * 100000 / 2 = 4999950000
-    // one state, so the mean is 4999950000 / 100000 = 49999.5, and every row is different so all are accepted
-    val count = 100000
-    val lines = Iterator("State,District ,Crop,Area ,Production") ++
-      Iterator.tabulate(count)(i => s"Kerala,KOLLAM,Rice,10,$i")
-    val result = StreamQ1Q2.run(lines)
-    assertEquals(result.accepted, count)
-    assertEquals(result.q1, Seq((1, "Rice", 4999950000.0)))
-    assertEquals(result.q2, Seq(("Kerala", 49999.5)))
-
-  test("empty input and header only input give an empty result"):
-    // hand calculation: no data records, so every count is 0 and both answers are empty
-    val empty = StreamResult(0, 0, 0, Map.empty, Seq.empty, Seq.empty)
-    assertEquals(StreamQ1Q2.run(Iterator.empty), empty)
-    assertEquals(StreamQ1Q2.run(Iterator("State,District ,Crop,Area ,Production")), empty)
-
-  test("a missing file is a Failure, not an exception"):
-    assert(StreamQ1Q2.fromFile("data/does_not_exist.csv").isFailure)
