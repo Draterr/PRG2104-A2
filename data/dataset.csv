@@ -1,4 +1,4 @@
-State,District ,Crop,Crop_Year,Season,Area ,Production,Yield
+State,District,Crop,Crop_Year,Season,Area,Production,Yield
 Andaman and Nicobar Island,NICOBARS,Arecanut,2007,Kharif     ,2439.6,3415,1.4
 Andaman and Nicobar Island,NICOBARS,Arecanut,2007,Rabi       ,1626.4,2277,1.4
 Andaman and Nicobar Island,NICOBARS,Arecanut,2008,Autumn     ,4147,3060,0.74
