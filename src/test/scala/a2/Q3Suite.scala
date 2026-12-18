@@ -91,6 +91,7 @@ class Q3Suite extends munit.FunSuite {
     // P = 10:  k = ceil(0.10 * 6) = 1
     // Top 1: KOLLAM
     // Result: Seq()
+    val result = Q3TwoCond.run(differentK)
     //
     // P = 20:  k = ceil(0.20 * 6) = 2
     // Top 2: KOLLAM, LUDHIANA
@@ -115,5 +116,4 @@ class Q3Suite extends munit.FunSuite {
     // P = 100: k = ceil(1.00 * 6) = 6
     // Top 6: KOLLAM, LUDHIANA, JORHAT, PATNA, AMRITSAR, GAYA
     // Result: JORHAT, PATNA, GAYA
-    val
 }
