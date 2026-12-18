@@ -2,7 +2,7 @@ package a2
 
 import scala.io.Source
 import scala.util.Using
-import a2.io.CsvSplitter
+import a2.io.{CsvSplitter,CsvLoader,DataQualityReportBuilder}
 /** Program entry point. Only wires the layers together; holds no logic. */
 object Main:
 
@@ -15,3 +15,8 @@ object Main:
     val data = Using(Source.fromFile(path)){source => source.mkString}.map(CsvSplitter.split)
     // Standard output is reserved for the five report sections.
     val rows = data.getOrElse(Vector.empty)
+
+    val rawText = Using(Source.fromFile(path)) { source => source.mkString }.getOrElse("")
+    val loadResult = CsvLoader.load(rawText)
+    val report = DataQualityReportBuilder.fromLoadResult(loadResult)
+    print(loadResult)
