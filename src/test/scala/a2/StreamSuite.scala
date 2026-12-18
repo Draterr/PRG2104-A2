@@ -3,7 +3,7 @@ package a2
 import a2.analysis.Q1TopN
 import a2.analysis.Q2Groupagg
 import a2.io.CsvLoader
-import a2.stream.{StreamQ1Q2, StreamResult}
+import a2.stream.StreamQ1Q2
 
 // ai-assisted: #N (T)
 class StreamSuite extends munit.FunSuite:

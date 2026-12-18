@@ -1,7 +1,6 @@
 package a2.stream
 
-import a2.analysis.AnalysisHelper
-import a2.io.CsvLoader.{LoadProgress, parseRawData}
+import a2.analysis.*
 import a2.io.{CsvLoader, CsvSplitter}
 import a2.model.*
 import a2.model.ParseError.*
@@ -39,7 +38,6 @@ private final case class Progress(
     )
 
 object StreamQ1Q2:
-  private val TopN = 7
   private val ByteOrderMark = "\uFEFF"
   private val DuplicateLabel = "duplicate"
 
@@ -97,13 +95,13 @@ object StreamQ1Q2:
     )
 
   /** Q1 finish: round, sort by total descending then name, keep the top N, add the rank. */
-  private def topCrops(productionByCrop: Map[String, Double]): Seq[(Int, String, Double)] =
-    productionByCrop.toSeq
-      .map { case (crop, total) => (crop, AnalysisHelper.round2(total)) }
-      .sortBy { case (crop, total) => (-total, crop) }
-      .take(TopN)
-      .zipWithIndex
-      .map { case ((crop, total), index) => (index + 1, crop, total) }
+  private def topCrops(productionByCrop: Map[String, Double]): Seq[(Int, String, Double)] = {
+    productionByCrop.toSeq.map { case (crop, total) => (crop, AnalysisHelper.round2(total)) }
+    .sortBy{case (crop, total) => (-total,crop)}
+    .take(Q1TopN.N)
+    .zipWithIndex
+    .map { case ((crop, total), index) => (index + 1, crop, total) }
+  }
 
   /** Q2 finish: mean per state, rounded, sorted by state name. */
   private def meanByState(productionByState: Map[String, StateTotal]): Seq[(String, Double)] =
