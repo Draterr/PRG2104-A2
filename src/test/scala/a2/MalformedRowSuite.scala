@@ -6,6 +6,7 @@ import a2.model.ParseError.*
 import scala.io.Source
 import scala.util.Using
 
+// ai-assisted: #6 (D)
 class MalformedRowSuite extends munit.FunSuite:
   test("Insufficient columns in a row is rejected as wrong column count"):
     val result = CsvLoader.load(text("short_row.csv")) // use your loader's real object name

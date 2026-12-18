@@ -5,6 +5,7 @@ import a2.model.ParseError
 import a2.model.ParseError.*
 import a2.model.LoadResult
 /** The CsvLoader singleton object for parsing csv file*/
+// ai-assisted: #3 (R)
 object CsvLoader:
 
   private val RequiredColumns: Vector[String] =
