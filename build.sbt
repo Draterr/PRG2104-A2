@@ -10,5 +10,6 @@ lazy val root = (project in file("."))
     // sbt "run file.csv" resolves relative paths from the project folder
     run / fork := true,
     run / baseDirectory := (ThisBuild / baseDirectory).value,
-    run / connectInput := true
+    run / connectInput := true,
+    Compile / mainClass := Some("a2.Main")
   )
