@@ -5,7 +5,7 @@ import a2.io.{CsvLoader,Io}
 
 class Q3Suite extends munit.FunSuite {
   test("Q3 Two Conditions on clean_small"):
-    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv"))
+    val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv")).rows
     // Hand calculation:
     //
     // AMRITSAR:
@@ -29,16 +29,14 @@ class Q3Suite extends munit.FunSuite {
     // LUDHIANA: 250 < 89.0625 = false
     // JORHAT: 7.5 < 89.0625 = true
 
-    val result = Q3TwoCond.run(cleanSmall.rows)
+    val result = Q3TwoCond.run(cleanSmall)
 
     assert(result == Seq(
       ("JORHAT", 375.0, 7.5)
     ))
 
   test("Q3 Two Conditions on q3_k different K value"):
-    val differentK = CsvLoader.load(Io.readFile("src/test/resources/fixtures/q3_k.csv"))
-    // Hand Calculation:
-
+    val differentK = CsvLoader.load(Io.readFile("src/test/resources/fixtures/q3_k.csv")).rows
     // Hand calculation:
     //
     // KOLLAM:
@@ -85,35 +83,9 @@ class Q3Suite extends munit.FunSuite {
     // PATNA:     30 < 135 = true
     // AMRITSAR: 200 < 135 = false
     // GAYA:      10 < 135 = true
-    //
-    // Top k calculations:
-    //
-    // P = 10:  k = ceil(0.10 * 6) = 1
-    // Top 1: KOLLAM
-    // Result: Seq()
+    // if P = 35, k = 3
+    //if k -1 = 2, the top 2 are KOLLAM and LUDHIANA but for a2 they are both false so empty Seq()
+    //if k +1 = 4, now JORHAT and PATNA are both included
     val result = Q3TwoCond.run(differentK)
-    //
-    // P = 20:  k = ceil(0.20 * 6) = 2
-    // Top 2: KOLLAM, LUDHIANA
-    // Result: Seq()
-    //
-    // P = 35:  k = ceil(0.35 * 6) = 3
-    // Top 3: KOLLAM, LUDHIANA, JORHAT
-    // Result: JORHAT
-    //
-    // P = 50:  k = ceil(0.50 * 6) = 3
-    // Top 3: KOLLAM, LUDHIANA, JORHAT
-    // Result: JORHAT
-    //
-    // P = 60:  k = ceil(0.60 * 6) = 4
-    // Top 4: KOLLAM, LUDHIANA, JORHAT, PATNA
-    // Result: JORHAT, PATNA
-    //
-    // P = 70:  k = ceil(0.70 * 6) = 5
-    // Top 5: KOLLAM, LUDHIANA, JORHAT, PATNA, AMRITSAR
-    // Result: JORHAT, PATNA
-    //
-    // P = 100: k = ceil(1.00 * 6) = 6
-    // Top 6: KOLLAM, LUDHIANA, JORHAT, PATNA, AMRITSAR, GAYA
-    // Result: JORHAT, PATNA, GAYA
+    assert(result == Seq(("JORHAT",700.0,20.0)))
 }
