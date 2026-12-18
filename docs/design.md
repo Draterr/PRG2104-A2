@@ -32,8 +32,9 @@ Contains all the potential errors that can be found in the dataset
 - Short-circuit validation via `Option` -> `Either[ParseError, CropRecord]`, then duplicate check on `Right` rows.
 
 ## Distinction Challenge
-- Selected challenge: *(name/ID)* — brief note on the extension or metric it adds.
+- Selected challenge: *D3 : Single-Pass Streaming*
 
 ## How to run
-sbt "run data/dataset.csv"
+Press here :)
+`sbt run data/dataset.csv`
 

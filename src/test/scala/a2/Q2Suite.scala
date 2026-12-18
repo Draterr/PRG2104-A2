@@ -3,6 +3,7 @@ package a2
 import a2.analysis.Q2Groupagg
 import a2.io.{CsvLoader,Io}
 
+// ai-assisted: #2 (T) - clean_small.csv
 class Q2Suite extends munit.FunSuite:
   test("Q2 Group Aggregate on clean_small"):
     val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv").get).rows

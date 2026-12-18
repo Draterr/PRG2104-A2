@@ -3,6 +3,7 @@ package a2
 import a2.analysis.Q1TopN
 import a2.io.{CsvLoader,Io}
 
+// ai-assisted: #2 (T) - clean_small.csv
 class Q1Suite extends munit.FunSuite:
   test("Q1 Top7 on clean_small"):
     val cleanSmall = CsvLoader.load(Io.readFile("src/test/resources/fixtures/clean_small.csv").get).rows

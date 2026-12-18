@@ -5,7 +5,7 @@ import a2.analysis.Q2Groupagg
 import a2.io.CsvLoader
 import a2.stream.StreamQ1Q2
 
-// ai-assisted: #N (T)
+// ai-assisted: #7 (T)
 class StreamSuite extends munit.FunSuite:
 
   private val messyLines = Vector(
