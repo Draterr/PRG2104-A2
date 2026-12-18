@@ -20,12 +20,16 @@ rows as invalid incorrectly
 
 Normal Benchmarking
 
-`sbt runMain a2.stream.Runner data/APY.csv`
+In sbt shell run 
+
+`runMain a2.stream.Runner data/APY.csv`
 
 To trigger heap error, run :
 
-1. `sbt set run / javaOptions +="-Xmx64m"`
+In sbt shell run
 
-2. `sbt runMain a2.stream.Runner data/APY.csv`
+`set run / javaOptions += "-Xmx64m"`
+
+`"runMain a2.stream.Runner data/APY.csv"`
 
 
