@@ -1,6 +1,11 @@
 # PRG2104 Assignment 2 — Group 39
 # Distinction 3 - Design
 
+When designing Distinction 3, we oriented it around CsvLoader's design where once
+the data is converted into header and dataRecords, we map the header onto an index and 
+dataRecords is run through the validation checks. When understanding Iterations, we believed
+that we could implement the same logic but implement Q1 and Q2 within one pass. 
+
 ## Comparison
 The normal benchmark shows the version that runs a list version, runs faster
 compared to the Iteration. However, it takes up more memory space!
