@@ -12,7 +12,7 @@ object CsvLoader:
   private val NumericColumns: Vector[String] =
     Vector("Area", "Production")
 
-  private def buildHeaderIndex(header: Vector[String]): Map[String, Int] =
+  private [a2] def buildHeaderIndex(header: Vector[String]): Map[String, Int] =
     //Trims the row inputted and zips it with an index
     header.map(_.trim).zipWithIndex.toMap
 

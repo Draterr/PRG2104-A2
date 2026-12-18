@@ -1,6 +1,7 @@
 package a2.io
 
 import scala.annotation.tailrec
+import scala.io.Source
 
 // ai-assisted: #1 (B)
 
@@ -43,8 +44,13 @@ object CsvSplitter:
           loop(next, next, inQuotes = false, acc :+ body.substring(start, index))
         else
           loop(index + 1, start, inQuotes, acc)
+          
 
     loop(0, 0, inQuotes = false, Vector.empty)
+
+  
+  def recordIterator(source: Source): Iterator[String] =
+    source.getLines()
 
   /** Splits one raw record into its field values.
    *
