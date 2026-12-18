@@ -48,7 +48,7 @@ object CsvSplitter:
 
     loop(0, 0, inQuotes = false, Vector.empty)
 
-  
+  /** Read the csv file line by line instead of loading in the entire file */
   def recordIterator(source: Source): Iterator[String] =
     source.getLines()
 

@@ -4,7 +4,7 @@ import a2.model.CropRecord
 import a2.model.ParseError
 import a2.model.ParseError.*
 import a2.model.LoadResult
-
+/** The CsvLoader singleton object for parsing csv file*/
 object CsvLoader:
 
   private val RequiredColumns: Vector[String] =

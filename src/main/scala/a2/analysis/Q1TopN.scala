@@ -7,8 +7,11 @@ import a2.model.CropRecord
  *  */
 
 object Q1TopN extends Analysis[Seq[(Int, String,Double)]]:
+  /** The description for this question */
   val name = "TopN"
+  /** The top N number */
   val N = 7
+  /** The Code to find the sum of production for each crop */
   def run(records: Seq[CropRecord]): Seq[(Int,String, Double)] = {
     //Group records by crop type
     val processedRecord = records.groupBy(_.crop)

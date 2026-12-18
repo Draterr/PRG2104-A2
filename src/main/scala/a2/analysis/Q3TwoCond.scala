@@ -7,8 +7,11 @@ import math.ceil
  *  subtype of the Analysis trait with its own type of [Seq[(String,Double,Double)]]
  *  */
 object Q3TwoCond extends Analysis[Seq[(String,Double,Double)]]:
+  /** The description for this question */
   val name = "Two Conditions"
+  /** The P value which determines the top K result we take*/
   val P = 35.0
+  /** The code that finds the top K result that pass the a1 and a2 filter */
   def run(records: Seq[CropRecord]): Seq[(String,Double,Double)] = {
     //Group by District (district, Seq[croprecord for that district])
      val districtGroup = records.groupBy(_.district)

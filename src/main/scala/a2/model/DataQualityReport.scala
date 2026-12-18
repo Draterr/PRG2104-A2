@@ -1,5 +1,5 @@
 package a2.model
-
+/** Data type that encapsulates all the information regarding the data quality */
 case class DataQualityReport (
                                read: Int,
                                accepted: Int,

@@ -2,9 +2,9 @@ package a2.io
 
 import a2.model.{DataQualityReport, LoadResult}
 import a2.model.ParseError.*
-
+/** processes the loadresult and build the dataqualityreport data type  */
 object DataQualityReportBuilder:
-
+  /** load the result and count the error type*/
   def fromLoadResult(result: LoadResult): DataQualityReport =
     val wrongColumnCount = result.errors.count {
       case _: WrongColumnCount => true

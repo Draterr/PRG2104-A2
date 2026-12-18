@@ -6,7 +6,9 @@ import a2.model.CropRecord
  *  subtype of the Analysis trait with its own type of [Seq[(String,Double)]]
  *  */
 object Q2Groupagg extends Analysis[Seq[(String,Double)]]:
+  /** The description for this question */
   val name = "Group Aggregate"
+  /** The code for finding the mean production for each state */
   def run(records: Seq[CropRecord]): Seq[(String,Double)] = {
     //Group record by state
     records.groupBy(_.state)
