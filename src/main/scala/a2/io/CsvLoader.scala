@@ -8,7 +8,7 @@ import a2.model.LoadResult
 object CsvLoader:
 
   private val RequiredColumns: Vector[String] =
-    Vector("State", "District", "Crop", "Area", "Production")
+    Vector("State", "District", "Crop","Crop_Year", "Area", "Production")
   private val NumericColumns: Vector[String] =
     Vector("Area", "Production")
 
