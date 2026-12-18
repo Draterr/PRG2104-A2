@@ -10,17 +10,17 @@ import java.util.Locale
  * */
 object Report {
   /** get the 2dp of a double and convert to string */
-  def fmt2(x: Double): String = "%.2f".formatLocal(Locale.ROOT,x)
+  private def fmt2(x: Double): String = "%.2f".formatLocal(Locale.ROOT,x)
   /** display the output of Q1 in desired format*/
-  def q1Lines(rows: Seq[(Int,String,Double)]): Seq[String] = rows.map{case (rank,crop,production) => s"$rank|$crop|${fmt2(production)}"}
+  private def q1Lines(rows: Seq[(Int,String,Double)]): Seq[String] = rows.map{case (rank,crop,production) => s"$rank|$crop|${fmt2(production)}"}
   /** display the output of Q2 in desired format*/
-  def q2Lines(rows: Seq[(String,Double)]): Seq[String] = rows.map{case (state,production) => s"$state|${fmt2(production)}"}
+  private def q2Lines(rows: Seq[(String,Double)]): Seq[String] = rows.map{case (state,production) => s"$state|${fmt2(production)}"}
   /** display the output of Q3 in desired format*/
-  def q3Lines(rows: Seq[(String,Double,Double)]): Seq[String] = rows.map{case (district,a1,a2) => s"$district|${fmt2(a1)}|${fmt2(a2)}"}
+  private def q3Lines(rows: Seq[(String,Double,Double)]): Seq[String] = rows.map{case (district,a1,a2) => s"$district|${fmt2(a1)}|${fmt2(a2)}"}
   /** display the output of Q4 in desired format*/
-  def q4Lines(rows: Seq[(Int,Double,Double,Int)]): Seq[String] = rows.map{case (i,lower,upper,count) => s"$i|${fmt2(lower)}|${fmt2(upper)}|$count"}
+  private def q4Lines(rows: Seq[(Int,Double,Double,Int)]): Seq[String] = rows.map{case (i,lower,upper,count) => s"$i|${fmt2(lower)}|${fmt2(upper)}|$count"}
   /** display the output of data quality in desired format*/
-  def dataqualityLines(header: String, dataquality: DataQualityReport): Seq[String] = Seq(header,s"read|${dataquality.read}",s"accepted|${dataquality.accepted}",s"rejected|${dataquality.rejected}",s"wrongColumnCount|${dataquality.wrongColumnCount}",s"emptyColumn|${dataquality.emptyColumn}",s"badNumber|${dataquality.badNumber}",s"duplicateRecord|${dataquality.duplicateRecord}")
+  private def dataqualityLines(header: String, dataquality: DataQualityReport): Seq[String] = Seq(header,s"read|${dataquality.read}",s"accepted|${dataquality.accepted}",s"rejected|${dataquality.rejected}",s"wrongColumnCount|${dataquality.wrongColumnCount}",s"emptyColumn|${dataquality.emptyColumn}",s"badNumber|${dataquality.badNumber}",s"duplicateRecord|${dataquality.duplicateRecord}")
   /** combines all the formatted Seq[string] and return it to main for printing */
   def printOut(records: Seq[CropRecord],report: DataQualityReport): Seq[String]=
     val sections = Seq(Section("== Q1 ==",Q1TopN,Report.q1Lines),Section("== Q2 ==",Q2Groupagg,Report.q2Lines),Section("== Q3 ==",Q3TwoCond,Report.q3Lines),Section("== Q4 ==",Q4Buckets,Report.q4Lines))

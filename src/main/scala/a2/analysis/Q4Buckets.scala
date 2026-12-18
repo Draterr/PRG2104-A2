@@ -20,5 +20,5 @@ object Q4Buckets extends Analysis[Seq[(Int,Double,Double,Int)]]:
     val maxProduction = if records.isEmpty then 0 else records.map(_.production).max
     val width = (maxProduction - minProduction) / bucketsCount
     val buckets = if minProduction == maxProduction then records.map(_ => 0) else records.map(r => min(floor((r.production-minProduction)/width),lastBucket).toInt)
-    (0 to 4).map(i => (i,AnalysisHelper.round2(minProduction+i*width),AnalysisHelper.round2(minProduction+i*width+width),buckets.count(_ == i)))
+    (0 to lastBucket).map(i => (i,AnalysisHelper.round2(minProduction+i*width),AnalysisHelper.round2(minProduction+i*width+width),buckets.count(_ == i)))
   }

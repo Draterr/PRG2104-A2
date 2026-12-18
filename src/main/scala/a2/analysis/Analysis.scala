@@ -12,6 +12,7 @@ trait Analysis[R]:
   /** Run the code for that specific question */
   def run(records: Seq[CropRecord]): R
 
+/** Analysis Helper functions*/
 object AnalysisHelper:
   /** round a double to 2dp */
   def round2(x: Double): Double = BigDecimal(x).setScale(2,BigDecimal.RoundingMode.HALF_UP).toDouble

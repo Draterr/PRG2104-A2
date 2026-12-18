@@ -18,9 +18,9 @@ object Q3TwoCond extends Analysis[Seq[(String,Double,Double)]]:
     //Convert the data to (district,a1 mean of attr1,a2 mean of attr2) and round by 2dp
      val districtMapped = districtGroup.toSeq.map{case (district, croprecord) => (district,AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.production)),AnalysisHelper.round2(AnalysisHelper.mean(croprecord)(_.area)))}
     // we take the top 35% since P = 35
-     val K = ceil((P/100.0)*districtGroup.size).toInt
+     val k = ceil((P/100.0)*districtGroup.size).toInt
      val threshold = AnalysisHelper.mean(districtMapped)(_._3)
-     AnalysisHelper.topN(districtMapped,K){case (district,a1,_)=>(-a1,district)}
+     AnalysisHelper.topN(districtMapped,k){case (district,a1,_)=>(-a1,district)}
      //Then we filter out those whose a2 < threshold(mean of a2)
      .filter{case (_,_,a2) => a2 < threshold}
   }
